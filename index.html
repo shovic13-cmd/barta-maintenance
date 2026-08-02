@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barta Communications | Under Maintenance</title>
+<meta name="description" content="Barta Communications Ltd. We're rebuilding. Reach us directly in the meantime.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@900&family=Syne:wght@500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/logo-teal-full.jpg">
+<style>
+  :root{
+    --teal: #2EC4A7;
+    --teal-dim: #1E8C79;
+    --bg-0: #0F1C1C;
+    --bg-1: #1A2B2B;
+    --paper: #EFEDE6;
+    --paper-dim: rgba(239,237,230,0.62);
+    --line: rgba(239,237,230,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{height:100%;}
+  body{
+    background:
+      radial-gradient(1100px 700px at 82% -10%, rgba(46,196,167,0.16), transparent 60%),
+      radial-gradient(900px 600px at 8% 110%, rgba(46,196,167,0.10), transparent 55%),
+      linear-gradient(180deg, var(--bg-0), var(--bg-1));
+    color: var(--paper);
+    font-family: 'DM Sans', sans-serif;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  /* faint grid texture, agency-brief feel */
+  .grid-overlay{
+    position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(circle at 75% 20%, black, transparent 70%);
+    opacity:0.5;
+  }
+
+  header{
+    position:relative; z-index:2;
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 36px 6vw 0;
+  }
+  .word{
+    height: 46px;
+    width: auto;
+    display:block;
+  }
+  .status-chip{
+    display:flex; align-items:center; gap:8px;
+    font-family:'DM Sans', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--paper-dim);
+    border: 1px solid var(--line);
+    padding: 8px 14px;
+    border-radius: 999px;
+  }
+  .pulse{
+    width:7px; height:7px; border-radius:50%;
+    background: var(--teal);
+    box-shadow: 0 0 0 0 rgba(46,196,167,0.6);
+    animation: pulse 2.2s infinite;
+  }
+  @keyframes pulse{
+    0%{ box-shadow: 0 0 0 0 rgba(46,196,167,0.55); }
+    70%{ box-shadow: 0 0 0 9px rgba(46,196,167,0); }
+    100%{ box-shadow: 0 0 0 0 rgba(46,196,167,0); }
+  }
+
+  main{
+    position:relative; z-index:2;
+    flex:1;
+    display:flex;
+    align-items:center;
+    padding: 4vh 6vw;
+  }
+  .hero-wrap{
+    display:grid;
+    grid-template-columns: 1.3fr 1fr;
+    align-items:center;
+    gap: 6vw;
+    width:100%;
+    max-width:1240px;
+    margin: 0 auto;
+  }
+
+  .eyebrow{
+    font-size:13px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color: var(--teal);
+    font-weight:600;
+    margin-bottom: 20px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width: 28px; height:1px;
+    background: var(--teal);
+  }
+
+  h1{
+    font-family:'Syne', sans-serif;
+    font-weight:700;
+    font-size: clamp(2.4rem, 5.6vw, 4.6rem);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    color: var(--paper);
+  }
+  h1 em{
+    font-style: normal;
+    color: var(--teal);
+  }
+
+  .lede{
+    margin-top: 22px;
+    max-width: 46ch;
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--paper-dim);
+  }
+
+  .contact-block{
+    margin-top: 40px;
+    display:flex;
+    flex-direction:column;
+    gap: 14px;
+  }
+  .contact-row{
+    display:flex;
+    align-items:baseline;
+    gap: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+    max-width: 420px;
+  }
+  .contact-label{
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--paper-dim);
+    width: 88px;
+    flex-shrink:0;
+  }
+  .contact-value{
+    font-family:'Syne', sans-serif;
+    font-weight:600;
+    font-size: 16px;
+    color: var(--paper);
+    text-decoration:none;
+    letter-spacing: 0.01em;
+    transition: color 0.2s ease;
+  }
+  .contact-value:hover{ color: var(--teal); }
+
+  /* signature: orbital device, referencing the 360 agency mark */
+  .orbit-stage{
+    position:relative;
+    aspect-ratio: 1/1;
+    max-width: 380px;
+    margin: 0 auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .ring{
+    position:absolute;
+    border-radius:50%;
+    border: 1px solid var(--line);
+  }
+  .ring.r1{ width:100%; height:100%; }
+  .ring.r2{ width:72%; height:72%; border-style:dashed; border-color: rgba(46,196,167,0.28); animation: spin 34s linear infinite; }
+  .ring.r3{ width:46%; height:46%; }
+
+  .orbit-node{
+    position:absolute;
+    width: 10px; height:10px;
+    border-radius:50%;
+    background: var(--teal);
+    top:50%; left:50%;
+    transform-origin: 0 0;
+    animation: orbit 16s linear infinite;
+    box-shadow: 0 0 16px rgba(46,196,167,0.65);
+  }
+  .orbit-node.n2{
+    animation-duration: 24s;
+    animation-direction: reverse;
+    width:6px; height:6px;
+    background: var(--paper);
+    opacity:0.7;
+    box-shadow:none;
+  }
+  @keyframes spin{ to{ transform: rotate(360deg); } }
+  @keyframes orbit{
+    from{ transform: rotate(0deg) translateX(190px) rotate(0deg); }
+    to{ transform: rotate(360deg) translateX(190px) rotate(-360deg); }
+  }
+  @media (max-width: 380px){
+    .orbit-node{ animation-name: orbit-sm; }
+    @keyframes orbit-sm{
+      from{ transform: rotate(0deg) translateX(150px) rotate(0deg); }
+      to{ transform: rotate(360deg) translateX(150px) rotate(-360deg); }
+    }
+  }
+  .orbit-core{
+    position:relative; z-index:2;
+    background: var(--teal);
+    width: 132px; height:132px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .orbit-core img{
+    width: 62px;
+    height: auto;
+    filter: brightness(0) saturate(100%);
+    opacity: 0.88;
+  }
+
+  footer{
+    position:relative; z-index:2;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding: 24px 6vw 32px;
+    font-size: 12px;
+    color: var(--paper-dim);
+    letter-spacing: 0.04em;
+    border-top: 1px solid var(--line);
+    flex-wrap:wrap;
+    gap: 10px;
+  }
+  footer a{ color: var(--paper-dim); text-decoration:none; }
+  footer a:hover{ color: var(--teal); }
+
+  @media (max-width: 860px){
+    .hero-wrap{ grid-template-columns: 1fr; }
+    .orbit-stage{ order:-1; max-width: 220px; }
+    .ring.r2, .orbit-node{ animation-duration: 20s; }
+    header{ padding: 28px 6vw 0; }
+  }
+</style>
+</head>
+<body>
+  <div class="grid-overlay"></div>
+
+  <header>
+    <img class="word" src="assets/logo-white-final.png" alt="Barta Communications">
+    <div class="status-chip"><span class="pulse"></span>Site under maintenance</div>
+  </header>
+
+  <main>
+    <div class="hero-wrap">
+      <div>
+        <div class="eyebrow">Barta Communications Ltd.</div>
+        <h1>We're rebuilding<br>the <em>full story</em>.</h1>
+        <p class="lede">Our new site is in progress. For creative, marketing, and event work, reach out directly below. We're still very much open for business.</p>
+
+        <div class="contact-block">
+          <div class="contact-row">
+            <span class="contact-label">Email</span>
+            <a class="contact-value" href="mailto:inbox@bartacommsbd.com">inbox@bartacommsbd.com</a>
+          </div>
+          <div class="contact-row">
+            <span class="contact-label">Phone</span>
+            <a class="contact-value" href="tel:+8801701498348">+88 01701‑498348</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="orbit-stage" aria-hidden="true">
+        <div class="ring r1"></div>
+        <div class="ring r2"></div>
+        <div class="ring r3"></div>
+        <div class="orbit-node n1"></div>
+        <div class="orbit-node n2"></div>
+        <div class="orbit-core"><img src="assets/logo-icon-white.png" alt=""></div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <span>© 2022 Barta Communications Ltd. All rights reserved.</span>
+    <a href="mailto:inbox@bartacommsbd.com">Get in touch →</a>
+  </footer>
+
+</body>
+</html>
